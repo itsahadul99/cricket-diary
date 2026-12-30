@@ -1,4 +1,5 @@
 import RatingDemo from "@/components/RatingDemo";
+import Header from "@/components/Header";
 import ShareCardDemo from "@/components/ShareCardDemo";
 import { Passport, PosterStrip, WhyRate } from "@/components/VisualSections";
 
@@ -6,25 +7,7 @@ export default function Home() {
   const formAction = process.env.NEXT_PUBLIC_WAITLIST_FORM_ACTION || "https://formsubmit.co/itisahadul@gmail.com";
   return (
     <main>
-      <header className="sticky top-0 z-50 border-b border-ink/10 bg-paper/90 shadow-[0_8px_30px_-18px_rgba(10,46,35,0.45)] backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3 sm:px-8">
-          <a href="#" className="flex shrink-0 items-center gap-2 font-display text-lg font-semibold tracking-tight sm:text-xl" aria-label="Cricket Diary home">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-base text-amber" aria-hidden="true">★</span>
-            <span>Cricket Diary<span className="text-amber">.</span></span>
-          </a>
-          <nav className="hidden items-center gap-7 text-sm font-semibold text-ink-soft md:flex" aria-label="Sections">
-            <a className="hover:text-ink" href="#why-rate">Why rate</a>
-            <a className="hover:text-ink" href="#share">Share</a>
-            <a className="hover:text-ink" href="#passport">Passport</a>
-          </nav>
-          <a
-            href="#waitlist"
-            className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full bg-ink px-4 text-sm font-semibold text-paper transition-opacity hover:opacity-85 sm:min-h-12 sm:px-6"
-          >
-            Join waitlist
-          </a>
-        </div>
-      </header>
+      <Header />
 
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-10 sm:px-8 md:grid-cols-2 md:gap-16 md:pt-16">
         <div className="min-w-0">
@@ -37,12 +20,12 @@ export default function Home() {
             draw, pick your player of the match, and build a season only you could have watched.
           </p>
           <a
-            href="#waitlist"
+            href="/app"
             className="mt-10 inline-flex min-h-14 items-center rounded-full bg-amber px-8 text-base font-semibold text-ink transition-transform hover:scale-[1.02]"
           >
             Rate your first match
           </a>
-          <p className="mt-4 text-sm text-ink-soft">Free · Global · No betting, no logos — just fans</p>
+          <p className="mt-4 text-sm text-ink-soft">Free · Works now on your phone · No betting, no logos — just fans</p>
         </div>
         <div className="min-w-0">
           <RatingDemo />
