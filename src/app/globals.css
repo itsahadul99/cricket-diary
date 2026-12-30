@@ -28,5 +28,5 @@ body {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.rise { animation: rise 0.7s ease both; }
-.rise-2 { animation: rise 0.7s ease 0.12s both; }
+.rise { animation: rise 0.7s ease; }
+.rise-2 { animation: rise 0.7s ease; }
