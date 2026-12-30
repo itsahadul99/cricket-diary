@@ -7,24 +7,24 @@ const posters = [
   { title: "SA v AUS", meta: "Cape Town · ODI", stars: 4, bg: "#713f12", tag: "Collapse", avatars: ["TM", "DW", "RG"] },
 ];
 
-function Poster({ p, tall }: { p: typeof posters[number]; tall?: boolean }) {
+function Poster({ p }: { p: typeof posters[number] }) {
   return (
-    <article className={`relative overflow-hidden rounded-[24px] p-5 text-paper ${tall ? "aspect-[3/4]" : "aspect-[4/5]"}`} style={{ background: p.bg }}>
-      <div className="absolute inset-y-0 right-4 flex gap-2 opacity-15" aria-hidden="true">
-        {[...Array(5)].map((_, i) => <span key={i} className="w-2 bg-paper" />)}
+    <article className="relative flex aspect-[3/4] min-w-0 flex-col overflow-hidden rounded-[24px] p-3.5 text-paper sm:p-5" style={{ background: p.bg }}>
+      <div className="pointer-events-none absolute inset-y-0 right-3 flex gap-1.5 opacity-15 sm:right-4 sm:gap-2" aria-hidden="true">
+        {[...Array(5)].map((_, i) => <span key={i} className="w-1.5 bg-paper sm:w-2" />)}
       </div>
-      <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full border-4 border-paper/35" aria-hidden="true" />
-      <p className="relative text-[11px] font-semibold tracking-[0.22em] text-paper/75">{p.meta.toUpperCase()}</p>
-      <h3 className="relative mt-10 font-display text-4xl font-semibold leading-none tracking-tight">{p.title}</h3>
-      <p className="relative mt-3 font-display text-lg italic text-paper/85">{p.tag}</p>
-      <div className="absolute inset-x-5 bottom-5 flex items-end justify-between">
-        <div>
-          <p className="text-xl tracking-[0.15em] text-amber">{"★".repeat(p.stars)}<span className="text-paper/30">{"★".repeat(5 - p.stars)}</span></p>
-          <p className="mt-1 text-xs font-medium text-paper/75">your rating</p>
+      <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full border-4 border-paper/35 sm:h-28 sm:w-28" aria-hidden="true" />
+      <p className="relative truncate text-[10px] font-semibold tracking-[0.18em] text-paper/75 sm:text-[11px] sm:tracking-[0.22em]">{p.meta.toUpperCase()}</p>
+      <h3 className="relative mt-6 whitespace-nowrap font-display text-[20px] min-[380px]:text-[22px] font-semibold leading-none tracking-tight sm:mt-10 sm:text-4xl">{p.title}</h3>
+      <p className="relative mt-2 truncate font-display text-base italic text-paper/85 sm:mt-3 sm:text-lg">{p.tag}</p>
+      <div className="relative mt-auto flex items-end justify-between gap-2 pt-6">
+        <div className="min-w-0">
+          <p className="whitespace-nowrap text-sm tracking-[0.04em] text-amber sm:text-xl sm:tracking-[0.15em]">{"★".repeat(p.stars)}<span className="text-paper/30">{"★".repeat(5 - p.stars)}</span></p>
+          <p className="mt-1 whitespace-nowrap text-[11px] font-medium text-paper/75 sm:text-xs">your rating</p>
         </div>
-        <div className="flex -space-x-2" aria-label="Friends who rated">
+        <div className="hidden shrink-0 -space-x-2 min-[380px]:flex" aria-label="Friends who rated">
           {p.avatars.map((a) => (
-            <span key={a} className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-paper/70 bg-paper text-[11px] font-bold text-ink">{a}</span>
+            <span key={a} className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-paper/70 bg-paper text-[9px] font-bold text-ink sm:h-9 sm:w-9 sm:text-[11px]">{a}</span>
           ))}
         </div>
       </div>
@@ -34,12 +34,9 @@ function Poster({ p, tall }: { p: typeof posters[number]; tall?: boolean }) {
 
 export function PosterStrip() {
   return (
-    <section aria-label="Match posters" className="mx-auto max-w-6xl px-5 pb-24 sm:px-8">
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        <Poster p={posters[0]} tall />
-        <div className="grid gap-3 sm:gap-4"><Poster p={posters[1]} /><Poster p={posters[2]} /></div>
-        <Poster p={posters[3]} tall />
-        <div className="grid gap-3 sm:gap-4"><Poster p={posters[4]} /><Poster p={posters[5]} /></div>
+    <section aria-label="Match posters" className="mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-24">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+        {posters.map((p) => <Poster key={p.title} p={p} />)}
       </div>
       <p className="mt-4 text-sm text-ink-soft">Your diary as posters — every match you watched, as a card worth keeping. Sample cards, no logos or photos.</p>
     </section>
@@ -68,7 +65,7 @@ function ReasonVisual({ kind }: { kind: string }) {
         <span className="flex h-14 w-14 items-center justify-center rounded-full bg-amber font-display text-xl font-bold text-ink">AH</span>
         <div><p className="font-display text-xl font-semibold">The Romantic</p><p className="text-sm text-paper/70">avg 4.1 · loves a chase</p></div>
       </div>
-      <div className="mt-5 flex gap-2">{["Thriller hunter", "Test purist", "5★ giver"].map((b) => <span key={b} className="rounded-full border border-paper/30 px-3 py-1 text-xs font-semibold">{b}</span>)}</div>
+      <div className="mt-5 flex flex-wrap gap-2">{["Thriller hunter", "Test purist", "5★ giver"].map((b) => <span key={b} className="whitespace-nowrap rounded-full border border-paper/30 px-3 py-1.5 text-[11px] font-semibold sm:text-xs">{b}</span>)}</div>
     </div>);
   if (kind === "compare") return (
     <div className="rounded-2xl bg-white p-5 shadow-sm">
@@ -91,8 +88,8 @@ function ReasonVisual({ kind }: { kind: string }) {
 
 export function WhyRate() {
   return (
-    <section className="border-t border-line">
-      <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
+    <section id="why-rate" className="scroll-mt-20 border-t border-line">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
         <p className="text-xs font-semibold tracking-[0.18em] text-ink-soft">WHY RATE AT ALL?</p>
         <h2 className="mt-6 max-w-2xl font-display text-4xl font-semibold tracking-tight sm:text-5xl">
           Because watching is forgettable. Rating makes it yours.
@@ -117,7 +114,7 @@ export function Passport() {
     ["WANKHEDE", "Mumbai", false], ["MCG", "Melbourne", false], ["NEW LANDS", "Cape Town", true],
   ] as const;
   return (
-    <section className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
+    <section id="passport" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16 sm:px-8 sm:py-24">
       <div className="grid items-center gap-12 md:grid-cols-2">
         <div>
           <p className="text-xs font-semibold tracking-[0.18em] text-ink-soft">GROUNDS PASSPORT</p>
@@ -129,9 +126,9 @@ export function Passport() {
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {stamps.map(([name, city, got], i) => (
-            <div key={name} className={`flex aspect-square flex-col items-center justify-center rounded-full border-4 border-dashed p-3 text-center ${got ? "border-ink bg-white" : "border-line text-ink-soft/60"}`}
+            <div key={name} className={`flex aspect-square flex-col items-center justify-center rounded-full border-4 border-dashed p-2 text-center sm:p-3 ${got ? "border-ink bg-white" : "border-line text-ink-soft/60"}`}
               style={{ transform: `rotate(${i % 2 ? 6 : -6}deg)` }}>
-              <p className="font-display text-lg font-bold leading-tight">{name}</p>
+              <p className="max-w-full break-words font-display text-base font-bold leading-tight sm:text-lg">{name}</p>
               <p className="text-[11px] font-semibold tracking-[0.18em]">{city.toUpperCase()}</p>
               <p className="mt-1 text-sm text-amber">{got ? "★★★★" : "○ ○ ○"}</p>
             </div>

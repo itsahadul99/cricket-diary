@@ -7,8 +7,8 @@ const community = 4.2;
 export default function RatingDemo() {
   const [rating, setRating] = useState(0);
   return (
-    <div className="mx-auto w-full max-w-[360px] rounded-[40px] border border-ink/10 bg-white p-3 shadow-[0_32px_64px_-24px_rgba(10,46,35,0.35)]">
-      <div className="rounded-[32px] bg-paper px-6 py-8">
+    <div className="mx-auto w-full min-w-0 max-w-[360px] rounded-[40px] border border-ink/10 bg-white p-3 shadow-[0_32px_64px_-24px_rgba(10,46,35,0.35)]">
+      <div className="rounded-[32px] bg-paper px-5 py-7 sm:px-6 sm:py-8">
         <div className="flex items-baseline justify-between">
           <p className="text-xs font-semibold tracking-[0.18em] text-ink-soft">YOUR DIARY</p>
           <p className="text-xs font-semibold text-ink-soft">12-day streak</p>
@@ -22,7 +22,7 @@ export default function RatingDemo() {
           </p>
         </div>
 
-        <div className="mt-6 flex items-center gap-1" role="radiogroup" aria-label="Rate this match">
+        <div className="mt-6 flex items-center" role="radiogroup" aria-label="Rate this match">
           {[1, 2, 3, 4, 5].map((s) => (
             <button
               key={s}
@@ -30,8 +30,8 @@ export default function RatingDemo() {
               aria-label={`${s} stars`}
               aria-checked={rating === s}
               role="radio"
-              className={`flex min-h-12 min-w-12 items-center justify-center text-4xl leading-none transition-colors ${
-                s <= rating ? "star-pop text-amber" : "text-line hover:text-amber"
+              className={`flex min-h-12 flex-1 items-center justify-center text-4xl leading-none transition-colors ${
+                s <= rating ? "star-pop text-amber" : "text-[#cfc4a8] hover:text-amber"
               }`}
             >
               ★

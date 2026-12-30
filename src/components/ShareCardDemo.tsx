@@ -77,8 +77,8 @@ export default function ShareCardDemo() {
   }
 
   return (
-    <div className="grid items-center gap-12 md:grid-cols-2">
-      <div>
+    <div className="grid items-center gap-10 md:grid-cols-2 md:gap-12">
+      <div className="min-w-0">
         <p className="text-xs font-semibold tracking-[0.18em] text-ink-soft">SHARE IT</p>
         <h2 className="mt-6 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
           Yes — one tap to social media.
@@ -109,20 +109,20 @@ export default function ShareCardDemo() {
         <canvas ref={canvasRef} className="hidden" aria-hidden="true" />
       </div>
 
-      <div aria-label="Share card preview" className="relative mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden rounded-[32px] p-8 text-paper shadow-[0_32px_64px_-24px_rgba(10,46,35,0.45)] transition-colors" style={{ background: match.hue }}>
+      <div aria-label="Share card preview" className="relative mx-auto flex min-h-[480px] w-full max-w-[420px] flex-col overflow-hidden rounded-[32px] p-6 text-paper shadow-[0_32px_64px_-24px_rgba(10,46,35,0.45)] transition-colors sm:aspect-[4/5] sm:min-h-0 sm:p-8" style={{ background: match.hue }}>
         <div className="absolute inset-y-0 right-8 flex gap-3 opacity-15" aria-hidden="true">
           {[...Array(6)].map((_,i)=><span key={i} className="w-3 bg-paper" />)}
         </div>
         <div className="absolute -right-10 -top-10 h-44 w-44 rounded-full border-4 border-paper/40" aria-hidden="true" />
         <div className="absolute -right-2 -top-2 h-28 w-28 rounded-full border-4 border-paper/30" aria-hidden="true" />
         <p className="relative text-xs font-semibold tracking-[0.3em]">CRICKET DIARY</p>
-        <p className="relative mt-14 font-display text-6xl font-semibold tracking-tight">{match.title}</p>
+        <p className="relative mt-10 whitespace-nowrap font-display text-[44px] font-semibold leading-none tracking-tight sm:mt-14 sm:text-6xl">{match.title}</p>
         <p className="relative mt-3 text-paper/80">{match.meta}</p>
-        <p className="relative mt-8 font-display text-2xl italic">{match.line}</p>
-        <p className="relative mt-8 text-5xl tracking-[0.1em] text-amber">{"★".repeat(rating)}<span className="text-paper/30">{"★".repeat(5-rating)}</span></p>
-        <p className="relative mt-4 font-display text-3xl font-semibold">My rating: {rating}.0 / 5</p>
-        <span className="relative mt-10 inline-flex min-h-12 items-center rounded-full bg-amber px-6 font-semibold text-ink">Rate yours →</span>
-        <p className="relative mt-8 text-xs text-paper/70">cricketdiary.vercel.app · unofficial fan diary</p>
+        <p className="relative mt-6 font-display text-xl italic sm:mt-8 sm:text-2xl">{match.line}</p>
+        <p className="relative mt-6 whitespace-nowrap text-4xl tracking-[0.06em] text-amber sm:mt-8 sm:text-5xl sm:tracking-[0.1em]">{"★".repeat(rating)}<span className="text-paper/30">{"★".repeat(5-rating)}</span></p>
+        <p className="relative mt-3 font-display text-2xl font-semibold sm:mt-4 sm:text-3xl">My rating: {rating}.0 / 5</p>
+        <span className="relative mt-auto translate-y-0 pt-0 inline-flex min-h-12 w-fit items-center rounded-full bg-amber px-6 font-semibold text-ink">Rate yours →</span>
+        <p className="relative mt-6 text-xs text-paper/70">cricketdiary.vercel.app · unofficial fan diary</p>
       </div>
     </div>
   );
