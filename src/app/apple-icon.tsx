@@ -1,0 +1,3 @@
+import { ImageResponse } from "next/og";
+export const size={width:512,height:512};export const contentType="image/png";
+export default function Icon(){return new ImageResponse(<div style={{width:"100%",height:"100%",display:"flex",alignItems:"center",justifyContent:"center",background:"#0A2E23",borderRadius:96}}><div style={{width:300,height:380,background:"#FAF6EE",borderRadius:36,display:"flex",alignItems:"center",justifyContent:"center"}}><div style={{width:190,height:190,borderRadius:999,background:"#C0392B",display:"flex",alignItems:"center",justifyContent:"center",color:"#E9A13B",fontSize:110}}>★</div></div></div>,size)}

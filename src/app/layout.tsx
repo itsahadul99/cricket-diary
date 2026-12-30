@@ -11,9 +11,9 @@ export const metadata:Metadata={
  description:"The diary for cricket fans. Log every BBL, league and international match you watch, rate it, pick your player of the match, collect grounds and share your rating card.",
  keywords:["cricket diary","rate cricket matches","BBL ratings","cricket fan diary","match rating","season wrapped"],
  alternates:{canonical:"/"},
- icons:{icon:[{url:"/favicon.svg",type:"image/svg+xml"},{url:"/favicon-32.png",sizes:"32x32",type:"image/png"}],apple:"/apple-touch-icon.png"},
- openGraph:{title:"Cricket Diary",description:"Every match you watch. Rated. Remembered.",url,siteName:"Cricket Diary",type:"website",images:[{url:"/og-image.png",width:1200,height:630,alt:"Cricket Diary — rate every match you watch"}]},
- twitter:{card:"summary_large_image",title:"Cricket Diary",description:"Every match you watch. Rated. Remembered.",images:["/og-image.png"]},
+ icons:{icon:[{url:"/favicon.svg",type:"image/svg+xml"},{url:"/icon",sizes:"512x512",type:"image/png"}],apple:"/apple-icon"},
+ openGraph:{title:"Cricket Diary",description:"Every match you watch. Rated. Remembered.",url,siteName:"Cricket Diary",type:"website",images:[{url:"/opengraph-image",width:1200,height:630,alt:"Cricket Diary — rate every match you watch"}]},
+ twitter:{card:"summary_large_image",title:"Cricket Diary",description:"Every match you watch. Rated. Remembered.",images:["/opengraph-image"]},
  robots:{index:true,follow:true},
 };
 export default function RootLayout({children}:{children:React.ReactNode}){
