@@ -104,7 +104,7 @@ export default function DiaryApp({initial}:{initial?:string}){
     <div key={l} className="rounded-2xl border border-line bg-white px-4 py-3"><p className="font-display text-xl font-semibold">{v}</p><p className="text-xs text-ink-soft">{l}</p></div>)}</div>
   </div>
   <p className="mt-5 rounded-2xl border border-line bg-white p-4 text-sm" role="status">
-   {liveStatus==="live-api"?"Live fixtures, scores and squads from CricketData (cached 30 min to protect the free 100 hits/day). Player photos load from the provider at runtime — we do not store them."
+   {liveStatus==="live-api"?"Live fixtures, scores and squads from CricketData (cached hourly to protect the free 100 hits/day). Player photos load from the provider at runtime — we do not store them."
     :liveStatus==="loading"?"Checking live match feed…"
     :"Showing curated fixtures (labelled, with sources) — live CricketData feed activates once CRICKETDATA_API_KEY is set in Vercel env. No invented scores."}
   </p>

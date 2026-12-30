@@ -8,7 +8,7 @@ import type { Match } from "./matches";
  * Paid tier later: lower CURRENT_TTL via env CRICKETDATA_CACHE_SECONDS.
  */
 const BASE = "https://api.cricapi.com/v1";
-const CURRENT_TTL = Number(process.env.CRICKETDATA_CACHE_SECONDS || 1800);
+const CURRENT_TTL = Number(process.env.CRICKETDATA_CACHE_SECONDS || 3600);
 
 export type LiveStatus = "live-api" | "not-configured" | "api-error";
 export type SquadPlayer = { name: string; role: string; country?: string; playerImg?: string };
@@ -36,8 +36,10 @@ export async function getLiveMatches(): Promise<{ status: LiveStatus; matches: M
   const fetchedAt = new Date().toISOString();
   if (!key()) return { status: "not-configured", matches: [], fetchedAt };
   try {
-    const j = await cricFetch("currentMatches", { offset: "0" }, CURRENT_TTL);
-    const rows: any[] = Array.isArray(j?.data) ? j.data : [];
+    // 3 pages x hourly cache = max ~72 hits/day, inside free 100/day.
+    const pages = await Promise.all([0, 25, 50].map((o) => cricFetch("currentMatches", { offset: String(o) }, CURRENT_TTL).catch(() => null)));
+    const j = pages.find(Boolean);
+    const rows: any[] = pages.flatMap((pg) => (Array.isArray(pg?.data) ? pg.data : []));
     const matches: Match[] = rows
       .filter((m) => Array.isArray(m.teams) && m.teams.length >= 2)
       .map((m) => {
@@ -52,7 +54,9 @@ export async function getLiveMatches(): Promise<{ status: LiveStatus; matches: M
           teamA, teamB,
           shortA: short(teamA, info[0]), shortB: short(teamB, info[1]),
           teamAImg: info[0]?.img || undefined, teamBImg: info[1]?.img || undefined,
-          competition: m.series_id ? String(m.name || "Cricket").split(",").slice(-1)[0].trim() : "Cricket",
+          competition: (() => { const parts = String(m.name || "").split(",").map((x: string) => x.trim()).filter(Boolean);
+            const tail = parts.slice(1).join(" · ");
+            return tail && !/^\d{4}(-\d{2})?$/.test(tail) ? tail : (parts[1] || "International / domestic cricket"); })(),
           leagueSlug: "live",
           format: String(m.matchType || "").toUpperCase() || "Match",
           ground: String(m.venue || "Venue TBA").split(",")[0].trim(),
@@ -67,7 +71,15 @@ export async function getLiveMatches(): Promise<{ status: LiveStatus; matches: M
           demoAverage: 0, demoRatings: 0,
         } as Match;
       });
-    return { status: "live-api", matches, fetchedAt, hitsToday: j?.info?.hitsToday, hitsLimit: j?.info?.hitsLimit };
+    const now = Date.now();
+    const windowed = matches.filter((m) => { const t = new Date(m.startsAt).getTime();
+      return t > now - 3 * 864e5 && t < now + 14 * 864e5; });
+    const rank = (m: Match) => m.status === "Live" ? 0 : m.status === "Upcoming" ? 1 : 2;
+    const big = /(big bash|premier league|sa20|international|tour of|world|ashes|super smash)/i;
+    windowed.sort((a, b) => rank(a) - rank(b)
+      || Number(big.test(b.competition + b.teamA + b.teamB)) - Number(big.test(a.competition + a.teamA + a.teamB))
+      || Math.abs(new Date(a.startsAt).getTime() - now) - Math.abs(new Date(b.startsAt).getTime() - now));
+    return { status: "live-api", matches: windowed.slice(0, 40), fetchedAt, hitsToday: j?.info?.hitsToday, hitsLimit: j?.info?.hitsLimit };
   } catch {
     return { status: "api-error", matches: [], fetchedAt };
   }
