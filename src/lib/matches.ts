@@ -2,6 +2,7 @@ export type Match = {
   slug: string; teamA: string; teamB: string; shortA: string; shortB: string;
   competition: string; leagueSlug: string; format: string; ground: string; city: string;
   startsAt: string; endsAt?: string; status: string; source: string; sourceLabel: string; demoAverage: number; demoRatings: number;
+  apiId?: string; statusText?: string; scoreLines?: string[]; teamAImg?: string; teamBImg?: string; hasSquad?: boolean;
 };
 const BBL="https://bbl-guide-2026.pages.dev/schedule/", SCHED="https://cricketschedule.com/", UPC="https://bangla.aajtak.in/live-score/upcoming";
 export const matches: Match[] = [

@@ -103,3 +103,12 @@ insert into badges(slug,name,description) values
  ('ground-hopper','Ground Hopper','Diary spans three grounds'),
  ('five-star-witness','Five-Star Witness','Gave a match five stars')
 on conflict (slug) do nothing;
+-- Profile images (added 2026-12-30)
+alter table profiles add column if not exists avatar_url text;
+insert into storage.buckets(id,name,public) values('avatars','avatars',true) on conflict(id) do nothing;
+drop policy if exists "avatar images public read" on storage.objects;
+create policy "avatar images public read" on storage.objects for select using(bucket_id='avatars');
+drop policy if exists "users upload own avatar" on storage.objects;
+create policy "users upload own avatar" on storage.objects for insert with check(bucket_id='avatars' and auth.uid()::text=(storage.foldername(name))[1]);
+drop policy if exists "users update own avatar" on storage.objects;
+create policy "users update own avatar" on storage.objects for update using(bucket_id='avatars' and auth.uid()::text=(storage.foldername(name))[1]);
