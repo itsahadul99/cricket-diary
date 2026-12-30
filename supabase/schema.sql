@@ -53,13 +53,19 @@ create table if not exists streaks (
   current_streak int default 0, longest_streak int default 0, last_logged_date date
 );
 alter table waitlist enable row level security;
+drop policy if exists "anyone can join waitlist" on waitlist;
 create policy "anyone can join waitlist" on waitlist for insert with check (true);
 alter table ratings enable row level security;
+drop policy if exists "ratings are public read" on ratings;
 create policy "ratings are public read" on ratings for select using (true);
+drop policy if exists "users manage own ratings" on ratings;
 create policy "users manage own ratings" on ratings for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
 alter table profiles enable row level security;
+drop policy if exists "profiles public read" on profiles;
 create policy "profiles public read" on profiles for select using (true);
+drop policy if exists "users manage own profile" on profiles;
 create policy "users manage own profile" on profiles for all using (auth.uid()=id) with check (auth.uid()=id);
 alter table matches enable row level security;
+drop policy if exists "matches public read" on matches;
 create policy "matches public read" on matches for select using (true);

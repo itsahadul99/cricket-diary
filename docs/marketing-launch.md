@@ -24,10 +24,9 @@ In-app: pick match → stars → player of my match → Share rating card (1080�
 ## Metrics (validation)
 Visitors, /app opens, ratings saved (local until Supabase), share-card downloads/shares, waitlist signups, geography (diaspora share), return next match day. Pass: ≥8% visitor→signup/rating intent + shares happening. Kill/pivot: <3% after 3,000 targeted visitors.
 
-## Supabase switch-on (exact step)
-1. supabase.com → New project `cricket-diary` (free).
-2. SQL Editor → run `supabase/schema.sql`.
-3. Project Settings → API → copy Project URL + anon public key (never service-role).
-4. Vercel project cricketdiary → Settings → Environment Variables: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` → redeploy.
-5. Supabase Auth → URL config: Site URL https://cricketdiary.vercel.app, redirect https://cricketdiary.vercel.app/app.
-Then magic-link sign-in + rating sync + real community average activate automatically in code.
+## Supabase switch-on
+Project connected 2026-12-30: URL + publishable key are in Vercel env (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`). Never commit service-role/DB password.
+Remaining exact steps for Ahadul (browser login was pending):
+1. Supabase dashboard → project `cexnuziabquxthlvqfjd` → SQL Editor → paste all of `supabase/schema.sql` → Run. (Tables verified missing via REST 2026-12-30: ratings/profiles/waitlist/matches 404.)
+2. Supabase Auth → URL Configuration: Site URL `https://cricketdiary.vercel.app`, Redirect URL `https://cricketdiary.vercel.app/app`.
+Then magic-link sign-in + rating sync + real community average activate automatically; until then app saves locally and labels demo community averages.
