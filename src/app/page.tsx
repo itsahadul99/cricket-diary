@@ -1,11 +1,6 @@
 import RatingDemo from "@/components/RatingDemo";
-
-const rows = [
-  ["01", "Rate every match", "Thriller or bore draw — your stars become your taste identity. Compare with friends and the community average."],
-  ["02", "Player of my match", "Not the official award. Yours. The small happiness of calling it before everyone else."],
-  ["03", "Grounds passport", "Collect the stadiums you watched at, and the ones you only dream about. Complete leagues. Complete countries."],
-  ["04", "Lists worth arguing about", "Greatest chases. Worst collapses. Matches that made you cry. Rank them, share them, defend them."],
-];
+import ShareCardDemo from "@/components/ShareCardDemo";
+import { Passport, PosterStrip, WhyRate } from "@/components/VisualSections";
 
 export default function Home() {
   const formAction = process.env.NEXT_PUBLIC_WAITLIST_FORM_ACTION || "https://formsubmit.co/itisahadul@gmail.com";
@@ -23,7 +18,7 @@ export default function Home() {
         </a>
       </header>
 
-      <section className="mx-auto grid max-w-6xl items-center gap-16 px-5 pb-24 pt-10 sm:px-8 md:grid-cols-2 md:pt-16">
+      <section className="mx-auto grid max-w-6xl items-center gap-16 px-5 pb-16 pt-10 sm:px-8 md:grid-cols-2 md:pt-16">
         <div className="rise">
           <p className="text-xs font-semibold tracking-[0.18em] text-ink-soft">A DIARY FOR CRICKET FANS</p>
           <h1 className="mt-6 font-display text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
@@ -46,26 +41,14 @@ export default function Home() {
         </div>
       </section>
 
+      <PosterStrip />
+      <WhyRate />
       <section className="border-t border-line">
         <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
-          <h2 className="max-w-xl font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-            The happiness is in the rating.
-          </h2>
-          <div className="mt-16">
-            {rows.map(([num, title, body]) => (
-              <article
-                key={num}
-                className="grid gap-2 border-t border-line py-8 sm:grid-cols-[64px_1fr_1.2fr] sm:gap-8"
-              >
-                <p className="font-display text-lg text-amber">{num}</p>
-                <h3 className="font-display text-2xl font-semibold tracking-tight">{title}</h3>
-                <p className="max-w-md leading-relaxed text-ink-soft">{body}</p>
-              </article>
-            ))}
-          </div>
+          <ShareCardDemo />
         </div>
       </section>
-
+      <Passport />
       <section className="bg-ink text-paper">
         <div className="mx-auto grid max-w-6xl items-center gap-16 px-5 py-24 sm:px-8 md:grid-cols-2">
           <div>
