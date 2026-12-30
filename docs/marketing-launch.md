@@ -30,3 +30,9 @@ Remaining exact steps for Ahadul (browser login was pending):
 1. Supabase dashboard → project `cexnuziabquxthlvqfjd` → SQL Editor → paste all of `supabase/schema.sql` → Run. (Tables verified missing via REST 2026-12-30: ratings/profiles/waitlist/matches 404.)
 2. Supabase Auth → URL Configuration: Site URL `https://cricketdiary.vercel.app`, Redirect URL `https://cricketdiary.vercel.app/app`.
 Then magic-link sign-in + rating sync + real community average activate automatically; until then app saves locally and labels demo community averages.
+
+## Real-product launch (30 Dec 2026)
+- Today: AUS v NZ 3rd Test Day 5 (MCG) + Perth Scorchers v Sydney Thunder (BBL). Post rating cards after play, ask "your player of the match?" with squad selector link.
+- Daily loop: morning fixture post, match-end rating card, next-day community average + fans' player reveal.
+- Communities: mod permission first, no spam, unofficial disclaimer, no logos/photos/betting.
+- Metrics: visitors, account creation rate, ratings per match, share-card downloads/shares, D7 return on next match day. Kill/pass criteria unchanged.

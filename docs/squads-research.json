@@ -1,0 +1,1694 @@
+{
+  "generated_for": "Cricket Diary featured teams 2026-12-30 to 2027-01-13",
+  "as_of": "2026-12-30",
+  "role_values": [
+    "Batter",
+    "Bowler",
+    "All-rounder",
+    "Wicketkeeper"
+  ],
+  "notes": "Roles are primary role; wicketkeeper flag = named/primary keeper option. Replacement/injured players included with note, not removed. BBL older aggregator lists (e.g. bbleague2027.com) conflict and appear stale vs 22-26 Dec 2026 lists - not used. Verify Sydney Test / match-day squads before publishing as availability changes.",
+  "teams": [
+    {
+      "team": "Australia",
+      "context": "Test squad vs New Zealand, Boxing Day Test squad as of 21-25 Dec 2026 (3rd Test 26-30 Dec, 4th Test Sydney 4-8 Jan 2027); Sydney squad may change",
+      "uncertainty": "Mitchell Starc out injured (hamstring, outside chance Sydney), Corey Rocchiccioli/Matthew Kuhnemann out of series, Matthew Renshaw in 15 but missed Boxing Day injured, Sam Konstas batting cover only (excluded). Initial series squad differed.",
+      "sources": [
+        "https://www.pakistantimes.com/cricket/australia-vs-new-zealand/squads/",
+        "https://crickettimes.com/2026/12/starc-out-santner-in-australia-and-new-zealand-make-changes-in-their-injury-hit-squads-ahead-of-boxing-day-test/",
+        "https://www.cricket.com.au/news/4617088/travis-head-south-australia-jake-weatherald-test-series-form-new-zealand-dropping-recall"
+      ],
+      "players": [
+        {
+          "name": "Pat Cummins",
+          "role": "Bowler",
+          "captain": true,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Scott Boland",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Alex Carey",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Jack Clayton",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Brendan Doggett",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Cameron Green",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Josh Hazlewood",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Travis Head",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Josh Inglis",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Todd Murphy",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Michael Neser",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Matthew Renshaw",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false,
+          "note": "Missed Boxing Day Test injured; return hoped for Sydney"
+        },
+        {
+          "name": "Steve Smith",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Mitch Swepson",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Jake Weatherald",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ]
+    },
+    {
+      "team": "New Zealand",
+      "context": "Test squad vs Australia, Boxing Day squad as of 21-22 Dec 2026 (Sydney 4-8 Jan 2027)",
+      "uncertainty": "Mitchell Santner added for Boxing Day, Ajaz Patel dropped/returned home, Will O'Rourke out of series; Matt Henry in squad but missed Adelaide (back). Initial 28 Nov squad had O'Rourke, no Santner.",
+      "sources": [
+        "https://www.icc-cricket.com/tournaments/world-test-championship/news/new-zealand-add-key-all-rounder-to-squad-for-boxing-day-test",
+        "https://www.pakistantimes.com/cricket/australia-vs-new-zealand/squads/",
+        "https://www.outlookindia.com/amp/story/sports/cricket/new-zealand-test-squad-australia-tour-2026-tom-latham-will-orourke-check-whos-in-out"
+      ],
+      "players": [
+        {
+          "name": "Tom Latham",
+          "role": "Batter",
+          "captain": true,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Tom Blundell",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Devon Conway",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false,
+          "note": "Also wicketkeeping-capable; Blundell named wk"
+        },
+        {
+          "name": "Jacob Duffy",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Matt Fisher",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Dean Foxcroft",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Matt Henry",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Kyle Jamieson",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Daryl Mitchell",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Henry Nicholls",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Glenn Phillips",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false,
+          "note": "Also wicketkeeping-capable"
+        },
+        {
+          "name": "Michael Rae",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Rachin Ravindra",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Mitchell Santner",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Nathan Smith",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Will Young",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ]
+    },
+    {
+      "team": "India",
+      "context": "ODI squad vs Zimbabwe, 3 ODIs 3/6/9 Jan 2027, announced 23 Dec 2026",
+      "uncertainty": "Harsh Dubey and Anshul Kamboj replace Kuldeep Yadav and Mohammed Siraj for 3rd ODI only (listed as replacements below).",
+      "sources": [
+        "https://www.outlookindia.com/sports/cricket/india-vs-zimbabwe-odis-2027-schedule-squads-live-streaming-all-you-need-to-know-ind-vs-zim",
+        "https://www.moneycontrol.com/sports/cricket/india-s-odi-squad-for-zimbabwe-series-shreyas-iyer-named-captain-ishan-kishan-appointed-deputy-article-14109829.html",
+        "https://timesofindia.indiatimes.com/sports/cricket/india-vs-zimbabwe/shreyas-iyer-gets-captaincy-lifeline-as-india-announce-zimbabwe-odi-squad/articleshow/137001087.cms"
+      ],
+      "players": [
+        {
+          "name": "Shreyas Iyer",
+          "role": "Batter",
+          "captain": true,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Virat Kohli",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Rohit Sharma",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Ishan Kishan",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true,
+          "note": "Vice-captain"
+        },
+        {
+          "name": "Ruturaj Gaikwad",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Tilak Varma",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Kumar Kushagra",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Axar Patel",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Naman Dhir",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Nitish Kumar Reddy",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Prasidh Krishna",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Arshdeep Singh",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Mohammed Siraj",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false,
+          "note": "First two ODIs only"
+        },
+        {
+          "name": "Gurnoor Brar",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Kuldeep Yadav",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false,
+          "note": "First two ODIs only"
+        },
+        {
+          "name": "Harsh Dubey",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false,
+          "note": "Replacement for 3rd ODI only"
+        },
+        {
+          "name": "Anshul Kamboj",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false,
+          "note": "Replacement for 3rd ODI only"
+        }
+      ]
+    },
+    {
+      "team": "Zimbabwe",
+      "context": "ODI squad vs India, Jan 2027, announced 14 Dec 2026",
+      "uncertainty": "Sikandar Raza captains in place of injured regular captain Richard Ngarava. Brian Bennett/Brad Evans classified All-rounder by Cricinfo, Batter/Bowler-group by some other lists.",
+      "sources": [
+        "https://www.outlookindia.com/sports/cricket/india-vs-zimbabwe-odis-2027-schedule-squads-live-streaming-all-you-need-to-know-ind-vs-zim",
+        "https://khelnow.com/cricket/zimbabwe-squad-india-odi-series-202612",
+        "https://english.zeenews.com/sports/cricket/article-zimbabwe-announce-squad-for-odi-series-in-india-sikandar-raza-to-lead-check-full-team-3164785/amp"
+      ],
+      "players": [
+        {
+          "name": "Sikandar Raza",
+          "role": "All-rounder",
+          "captain": true,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Brian Bennett",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Ryan Burl",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Ben Curran",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Brad Evans",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Innocent Kaia",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Wessly Madhevere",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Tadiwanashe Marumani",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Wellington Masakadza",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Ernest Masuku",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Blessing Muzarabani",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Antum Naqvi",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Newman Nyamhuri",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Brendan Taylor",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Tafadzwa Tsiga",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true
+        }
+      ]
+    },
+    {
+      "team": "South Africa",
+      "context": "ODI squad vs England, ODIs 10/13/15 Jan 2027, announced 28 Dec 2026",
+      "uncertainty": "Temba Bavuma captaining despite hand injury in Boxing Day Test vs England (per Cricinfo).",
+      "sources": [
+        "https://www.cricinfo.com/story/david-miller-returns-to-full-strength-south-africa-squad-for-england-odis-1568664",
+        "https://thesportstak.com/amp/cricket/story/south-africa-announce-squad-for-odi-series-vs-england-dewald-brevis-faces-snub-arste-3573522-2026-12-28"
+      ],
+      "players": [
+        {
+          "name": "Temba Bavuma",
+          "role": "Batter",
+          "captain": true,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Corbin Bosch",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Matthew Breetzke",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false,
+          "note": "Wicketkeeping-capable"
+        },
+        {
+          "name": "Quinton de Kock",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Tony de Zorzi",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Bjorn Fortuin",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Marco Jansen",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Keshav Maharaj",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Aiden Markram",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "David Miller",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Lungi Ngidi",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Anrich Nortje",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Kagiso Rabada",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Ryan Rickelton",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Tristan Stubbs",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false,
+          "note": "Wicketkeeping-capable"
+        }
+      ]
+    },
+    {
+      "team": "England",
+      "context": "ODI squad vs South Africa, ODIs 10/13/15 Jan 2027, announced 14 Dec 2026 (18 players)",
+      "uncertainty": "No Jos Buttler/Will Jacks/Jacob Bethell; wicketkeeping expected from Tom Banton/Jordan Cox (not explicitly flagged in ECB list). Jamie Overton also in Melbourne Stars BBL squad - availability overlap to verify.",
+      "sources": [
+        "https://www.ecb.co.uk/news/4623419",
+        "https://www.icc-cricket.com/news/cwc27-in-focus-as-england-name-squad-for-south-africa-odis",
+        "https://thesportstak.com/amp/cricket/story/south-africa-announce-squad-for-odi-series-vs-england-dewald-brevis-faces-snub-arste-3573522-2026-12-28"
+      ],
+      "players": [
+        {
+          "name": "Harry Brook",
+          "role": "Batter",
+          "captain": true,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Jofra Archer",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Gus Atkinson",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Sonny Baker",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Tom Banton",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Brydon Carse",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "James Coles",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Jordan Cox",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Henry Crocombe",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Sam Curran",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Liam Dawson",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Ben Duckett",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false,
+          "note": "Wicketkeeping-capable"
+        },
+        {
+          "name": "Eddie Jack",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Dan Lawrence",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Jamie Overton",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Adil Rashid",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Joe Root",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Naavya Sharma",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ]
+    },
+    {
+      "team": "Adelaide Strikers",
+      "context": "BBL|16 primary 18 + replacement, as of 22-24 Dec 2026",
+      "uncertainty": "Harjas Singh out for season; Henry Thornton knee; Connor Carroll LRP. Alex Carey on Test duty early. Spelling Jerrssis Wadia per sources.",
+      "sources": [
+        "https://bbl2027.com/squads/",
+        "https://skyblogs.in/bbl-squads/",
+        "https://play.gamting.com/blog/bbl-2026-27-squads-all-teams"
+      ],
+      "players": [
+        {
+          "name": "Matt Short",
+          "role": "All-rounder",
+          "captain": true,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Lachie Bangs",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Alex Carey",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Mark Chapman",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Mackenzie Harvey",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Thomas Kelly",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Nathan McAndrew",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Harry Nielsen",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Mitch Perry",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Lloyd Pope",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Haris Rauf",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Jason Sangha",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Liam Scott",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Harjas Singh",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false,
+          "note": "Out for season"
+        },
+        {
+          "name": "Ben Stokes",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Tom Straker",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Henry Thornton",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Jerrssis Wadia",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Connor Carroll",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false,
+          "note": "Local replacement player"
+        }
+      ]
+    },
+    {
+      "team": "Melbourne Stars",
+      "context": "BBL|16 primary 18 + replacements, as of 22-26 Dec 2026",
+      "uncertainty": "Marcus Stoinis (original captain), Mark Steketee, Campbell Kellaway out for season; Peter Siddle captain, Hilton Cartwright stand-in. Replacements: Mac Wright, Matthew Spoors, Paul Walter, Hamish McKenzie (cover). Tom Rogers here is opening batter, different from Renegades' Tom Rogers.",
+      "sources": [
+        "https://bbl2027.com/squads/",
+        "https://skyblogs.in/bbl-squads/",
+        "https://play.gamting.com/blog/bbl-2026-27-squads-all-teams"
+      ],
+      "players": [
+        {
+          "name": "Peter Siddle",
+          "role": "Bowler",
+          "captain": true,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Finn Allen",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Austin Anlezark",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Liam Blackford",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Hilton Cartwright",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Sam Harper",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Liam Hatcher",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Campbell Kellaway",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false,
+          "note": "Out for season"
+        },
+        {
+          "name": "Blake Macdonald",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Glenn Maxwell",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Todd Murphy",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Craig Overton",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Jamie Overton",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Tom Rogers",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Mark Steketee",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false,
+          "note": "Out for season"
+        },
+        {
+          "name": "Marcus Stoinis",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false,
+          "note": "Out for season; original captain"
+        },
+        {
+          "name": "Mitch Swepson",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Tom Whitney",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Mac Wright",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false,
+          "note": "Replacement"
+        },
+        {
+          "name": "Matthew Spoors",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false,
+          "note": "Replacement"
+        },
+        {
+          "name": "Paul Walter",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false,
+          "note": "International replacement/cover"
+        },
+        {
+          "name": "Hamish McKenzie",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false,
+          "note": "Replacement cover for Whitney"
+        }
+      ]
+    },
+    {
+      "team": "Melbourne Renegades",
+      "context": "BBL|16 primary 18, as of 22-26 Dec 2026",
+      "uncertainty": "Jason Behrendorff out for season (shoulder). Harry Manenti named in Match 14 squad, contract category unspecified - excluded from primary list. Caleb Jewell shoulder injury late Dec. Tom Rogers here is pace bowler.",
+      "sources": [
+        "https://bbl2027.com/squads/",
+        "https://skyblogs.in/bbl-squads/",
+        "https://play.gamting.com/blog/bbl-2026-27-squads-all-teams"
+      ],
+      "players": [
+        {
+          "name": "Will Sutherland",
+          "role": "All-rounder",
+          "captain": true,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Michael Archer",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Jonny Bairstow",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Jason Behrendorff",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false,
+          "note": "Out for season"
+        },
+        {
+          "name": "Michael Bracewell",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Josh Brown",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Harry Dixon",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Brendan Doggett",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Sam Elliott",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Jake Fraser-McGurk",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Matt Hennig",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Caleb Jewell",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Chris Lynn",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Ben Manenti",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Ollie Peake",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Mustafizur Rahman",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Tom Rogers",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Callum Stow",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ]
+    },
+    {
+      "team": "Sydney Sixers",
+      "context": "BBL|16 primary 18, as of 22-24 Dec 2026",
+      "uncertainty": "Jack Edwards captain after Moises Henriques retired. Corey Rocchiccioli injured. Steve Smith on Test duty early.",
+      "sources": [
+        "https://bbl2027.com/squads/",
+        "https://skyblogs.in/bbl-squads/",
+        "https://play.gamting.com/blog/bbl-2026-27-squads-all-teams"
+      ],
+      "players": [
+        {
+          "name": "Jack Edwards",
+          "role": "All-rounder",
+          "captain": true,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Sean Abbott",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Jafer Chohan",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Joel Davies",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Ollie Davies",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Ben Dwarshuis",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Bryce Jackson",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Chris Jordan",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Hayden Kerr",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Riley Kingsell",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Fergus O'Neill",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Josh Philippe",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Corey Rocchiccioli",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Jake Scott",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Tim Seifert",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Lachlan Shaw",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Jordan Silk",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Steve Smith",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ]
+    },
+    {
+      "team": "Brisbane Heat",
+      "context": "BBL|16 primary 18 + replacements, as of 22-24 Dec 2026",
+      "uncertainty": "Nathan McSweeney captain (from Khawaja). Bevon Jacobs international replacement (full season), Gurinder Sandhu local replacement. Xavier Bartlett knee surgery early-season doubt.",
+      "sources": [
+        "https://bbl2027.com/squads/",
+        "https://skyblogs.in/bbl-squads/",
+        "https://play.gamting.com/blog/bbl-2026-27-squads-all-teams"
+      ],
+      "players": [
+        {
+          "name": "Nathan McSweeney",
+          "role": "All-rounder",
+          "captain": true,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Tom Balkin",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Xavier Bartlett",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Max Bryant",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Tom Curran",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Lachlan Hearne",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Spencer Johnson",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Usman Khawaja",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Matt Kuhnemann",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Marnus Labuschagne",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Michael Neser",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Oli Patterson",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Jimmy Peirson",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Matthew Renshaw",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Tim Robinson",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Callum Vidler",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Hugh Weibgen",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Jack Wildermuth",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Bevon Jacobs",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false,
+          "note": "International replacement"
+        },
+        {
+          "name": "Gurinder Sandhu",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false,
+          "note": "Local replacement"
+        }
+      ]
+    },
+    {
+      "team": "Hobart Hurricanes",
+      "context": "BBL|16 primary 18, as of 22-24 Dec 2026",
+      "uncertainty": "Nathan Ellis captain; Ben McDermott stand-in when Ellis unfit (Christmas Eve).",
+      "sources": [
+        "https://bbl2027.com/squads/",
+        "https://skyblogs.in/bbl-squads/",
+        "https://play.gamting.com/blog/bbl-2026-27-squads-all-teams"
+      ],
+      "players": [
+        {
+          "name": "Nathan Ellis",
+          "role": "Bowler",
+          "captain": true,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Marcus Bean",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Iain Carlisle",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Nikhil Chaudhary",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Tim David",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Cameron Gannon",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Nick Hobson",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Shai Hope",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Rishad Hossain",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Ben McDermott",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Riley Meredith",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Mitch Owen",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Will Prestwidge",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Billy Stanlake",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Tim Ward",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Jake Weatherald",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Beau Webster",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Adam Zampa",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ]
+    },
+    {
+      "team": "Sydney Thunder",
+      "context": "BBL|16 primary 18 + replacement, as of 22-24 Dec 2026",
+      "uncertainty": "Ryan Hadley out for season; Tom Andrews LRP. Matthew Gilkes also listed as Matt Gilkes.",
+      "sources": [
+        "https://bbl2027.com/squads/",
+        "https://skyblogs.in/bbl-squads/",
+        "https://play.gamting.com/blog/bbl-2026-27-squads-all-teams"
+      ],
+      "players": [
+        {
+          "name": "David Warner",
+          "role": "Batter",
+          "captain": true,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Wes Agar",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Cameron Bancroft",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false,
+          "note": "Wicketkeeping-capable"
+        },
+        {
+          "name": "James Bazley",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Sam Billings",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Trent Boult",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Hugo Burdon",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Lockie Ferguson",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Matthew Gilkes",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Chris Green",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Ryan Hadley",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false,
+          "note": "Out for season"
+        },
+        {
+          "name": "Harry Hoekstra",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Sam Konstas",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Nic Maddinson",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Aidan O'Connor",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Will Salzmann",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Daniel Sams",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Tanveer Sangha",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Tom Andrews",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false,
+          "note": "Local replacement player"
+        }
+      ]
+    },
+    {
+      "team": "Perth Scorchers",
+      "context": "BBL|16 primary 18, as of 22-24 Dec 2026",
+      "uncertainty": "Defending champions. Mahli Beardman injury doubt early, returned late Dec per bbl2027.",
+      "sources": [
+        "https://bbl2027.com/squads/",
+        "https://skyblogs.in/bbl-squads/",
+        "https://play.gamting.com/blog/bbl-2026-27-squads-all-teams"
+      ],
+      "players": [
+        {
+          "name": "Ashton Turner",
+          "role": "Batter",
+          "captain": true,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Ashton Agar",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Mahli Beardman",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Cooper Connolly",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Brody Couch",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Zak Crawley",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Joel Curtis",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Aneurin Donald",
+          "role": "Wicketkeeper",
+          "captain": false,
+          "wicketkeeper": true
+        },
+        {
+          "name": "Albert Esterhuysen",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Sam Fanning",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Aaron Hardie",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Calvin Harrison",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Will Malajczuk",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Mitch Marsh",
+          "role": "All-rounder",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Lance Morris",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Joel Paris",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Jhye Richardson",
+          "role": "Bowler",
+          "captain": false,
+          "wicketkeeper": false
+        },
+        {
+          "name": "Corey Wasley",
+          "role": "Batter",
+          "captain": false,
+          "wicketkeeper": false
+        }
+      ]
+    }
+  ]
+}

@@ -69,3 +69,37 @@ create policy "users manage own profile" on profiles for all using (auth.uid()=i
 alter table matches enable row level security;
 drop policy if exists "matches public read" on matches;
 create policy "matches public read" on matches for select using (true);
+-- Players + squads (added 2026-12-30)
+create table if not exists players (
+  id uuid primary key default gen_random_uuid(),
+  name text not null, team text not null, role text,
+  is_captain boolean default false, is_keeper boolean default false,
+  unique(name, team)
+);
+create table if not exists match_players (
+  match_slug text not null, player_id uuid references players(id) on delete cascade,
+  team text not null, primary key(match_slug, player_id)
+);
+alter table matches add column if not exists slug text unique;
+alter table matches add column if not exists status text default 'Upcoming';
+alter table players enable row level security;
+drop policy if exists "players public read" on players;
+create policy "players public read" on players for select using (true);
+alter table match_players enable row level security;
+drop policy if exists "match players public read" on match_players;
+create policy "match players public read" on match_players for select using (true);
+alter table lists enable row level security;
+drop policy if exists "lists public read" on lists;
+create policy "lists public read" on lists for select using (is_public);
+drop policy if exists "users manage own lists" on lists;
+create policy "users manage own lists" on lists for all using (auth.uid()=user_id) with check (auth.uid()=user_id);
+alter table badges enable row level security;
+drop policy if exists "badges public read" on badges;
+create policy "badges public read" on badges for select using (true);
+insert into badges(slug,name,description) values
+ ('first-rating','First Rating','Logged your first match'),
+ ('five-match-fan','Five-Match Fan','Logged five matches'),
+ ('season-regular','Season Regular','Logged ten matches'),
+ ('ground-hopper','Ground Hopper','Diary spans three grounds'),
+ ('five-star-witness','Five-Star Witness','Gave a match five stars')
+on conflict (slug) do nothing;
