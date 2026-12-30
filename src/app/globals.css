@@ -1,5 +1,32 @@
 @import "tailwindcss";
-@theme { --color-pitch:#062e22; --color-pitch2:#0b4a36; --color-cream:#f8f3e7; --color-gold:#f2b544; --color-ink:#122019; }
-body { background:#f8f3e7; color:#122019; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-@keyframes pop { 0%{transform:scale(.6)} 60%{transform:scale(1.25)} 100%{transform:scale(1)} }
-.star-pop { animation: pop .35s ease; }
+
+@theme {
+  --color-paper: #faf6ee;
+  --color-ink: #0a2e23;
+  --color-ink-soft: #3d554b;
+  --color-amber: #e9a13b;
+  --color-line: #e3dac7;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes star-pop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+.star-pop { animation: star-pop 0.35s ease; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise 0.7s ease both; }
+.rise-2 { animation: rise 0.7s ease 0.12s both; }

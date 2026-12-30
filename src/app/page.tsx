@@ -1,63 +1,142 @@
 import RatingDemo from "@/components/RatingDemo";
-const features = [
-  ["⭐", "Rate every match", "Thriller or bore draw — your stars, your taste identity. Compare with friends and the community average."],
-  ["🏏", "Player of my match", "Not the official award. Yours. The happiness is in being right before everyone else."],
-  ["🗺️", "Grounds passport", "Collect stadiums you watched at or from. Complete leagues, complete countries."],
-  ["🎁", "Season Wrapped", "Your year in cricket: best match, harshest rating, longest streak — a card worth sharing."],
-  ["🔥", "Streaks & badges", "Daily leagues and national teams mean a match to log almost every day."],
-  ["📋", "Lists", "Greatest chases, worst collapses, matches that made you cry. Rank them, share them."],
+
+const rows = [
+  ["01", "Rate every match", "Thriller or bore draw — your stars become your taste identity. Compare with friends and the community average."],
+  ["02", "Player of my match", "Not the official award. Yours. The small happiness of calling it before everyone else."],
+  ["03", "Grounds passport", "Collect the stadiums you watched at, and the ones you only dream about. Complete leagues. Complete countries."],
+  ["04", "Lists worth arguing about", "Greatest chases. Worst collapses. Matches that made you cry. Rank them, share them, defend them."],
 ];
+
 export default function Home() {
   const formAction = process.env.NEXT_PUBLIC_WAITLIST_FORM_ACTION || "https://formsubmit.co/itisahadul@gmail.com";
   return (
     <main>
-      <header className="bg-[#062e22] text-[#f8f3e7]">
-        <nav className="mx-auto max-w-6xl px-5 py-5 flex justify-between items-center">
-          <span className="font-black text-xl">★ Cricket Diary</span>
-          <a href="#waitlist" className="rounded-full bg-[#f2b544] text-[#062e22] font-bold px-5 py-3 min-h-12 inline-flex items-center">Join free waitlist</a>
-        </nav>
-        <section className="mx-auto max-w-6xl px-5 py-10 sm:py-14 grid md:grid-cols-2 gap-10 items-center">
-          <div>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black leading-tight">Every match you watch. <span className="text-[#f2b544]">Rated.</span> Remembered.</h1>
-            <p className="mt-5 text-lg text-emerald-100/80">The diary for cricket fans. Log the thriller and the bore draw, pick your player of the match, collect grounds — and feel that small happiness when your rating beats the community average.</p>
-            <a href="#waitlist" className="mt-7 inline-block rounded-full bg-[#f2b544] text-[#062e22] font-black px-7 py-3 min-h-12 inline-flex items-center">Rate your first match →</a>
-            <p className="mt-3 text-sm text-emerald-100/60">Free · Global · No betting, no logos — just fans</p>
-          </div>
-          <RatingDemo />
-        </section>
+      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-6 sm:px-8">
+        <a href="#" className="font-display text-xl font-semibold tracking-tight">
+          Cricket Diary<span className="text-amber">.</span>
+        </a>
+        <a
+          href="#waitlist"
+          className="inline-flex min-h-12 items-center rounded-full bg-ink px-6 text-sm font-semibold text-paper transition-opacity hover:opacity-85"
+        >
+          Join the waitlist
+        </a>
       </header>
-      <section className="mx-auto max-w-6xl px-5 py-14">
-        <h2 className="text-3xl font-black">The happiness loop</h2>
-        <p className="mt-2 text-neutral-600">Rate → compare with everyone → streaks & badges → share your card. Daily leagues and national teams keep it alive.</p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
-          {features.map(([icon, title, body]) => (
-            <article key={title} className="rounded-3xl bg-white p-6 shadow-sm">
-              <div className="text-3xl">{icon}</div><h3 className="font-black text-lg mt-2">{title}</h3><p className="text-neutral-600 mt-1">{body}</p>
-            </article>
-          ))}
+
+      <section className="mx-auto grid max-w-6xl items-center gap-16 px-5 pb-24 pt-10 sm:px-8 md:grid-cols-2 md:pt-16">
+        <div className="rise">
+          <p className="text-xs font-semibold tracking-[0.18em] text-ink-soft">A DIARY FOR CRICKET FANS</p>
+          <h1 className="mt-6 font-display text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
+            Every match you watch. Rated. Remembered.
+          </h1>
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-soft">
+            Leagues and national teams play almost every day. Log the thriller and the bore
+            draw, pick your player of the match, and build a season only you could have watched.
+          </p>
+          <a
+            href="#waitlist"
+            className="mt-10 inline-flex min-h-14 items-center rounded-full bg-amber px-8 text-base font-semibold text-ink transition-transform hover:scale-[1.02]"
+          >
+            Rate your first match
+          </a>
+          <p className="mt-4 text-sm text-ink-soft">Free · Global · No betting, no logos — just fans</p>
+        </div>
+        <div className="rise-2">
+          <RatingDemo />
         </div>
       </section>
-      <section id="waitlist" className="bg-[#0b4a36] text-white">
-        <div className="mx-auto max-w-3xl px-5 py-14 text-center">
-          <h2 className="text-3xl font-black">Join the free waitlist</h2>
-          <p className="mt-2 text-emerald-100/80">Early fans get founding-member badge. We are validating demand honestly — no fake user numbers.</p>
-          <form action={formAction} method="POST" className="mt-7 flex flex-col sm:flex-row gap-3 justify-center">
+
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
+          <h2 className="max-w-xl font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+            The happiness is in the rating.
+          </h2>
+          <div className="mt-16">
+            {rows.map(([num, title, body]) => (
+              <article
+                key={num}
+                className="grid gap-2 border-t border-line py-8 sm:grid-cols-[64px_1fr_1.2fr] sm:gap-8"
+              >
+                <p className="font-display text-lg text-amber">{num}</p>
+                <h3 className="font-display text-2xl font-semibold tracking-tight">{title}</h3>
+                <p className="max-w-md leading-relaxed text-ink-soft">{body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-ink text-paper">
+        <div className="mx-auto grid max-w-6xl items-center gap-16 px-5 py-24 sm:px-8 md:grid-cols-2">
+          <div>
+            <p className="text-xs font-semibold tracking-[0.18em] text-paper/60">SEASON WRAPPED</p>
+            <h2 className="mt-6 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+              Your year in cricket, on one card.
+            </h2>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-paper/70">
+              Best match. Harshest rating. Longest streak. The ground you still have not
+              collected. A card worth sharing — and worth arguing about.
+            </p>
+          </div>
+          <div className="rounded-[32px] bg-paper p-8 text-ink">
+            <p className="text-xs font-semibold tracking-[0.18em] text-ink-soft">2026 WRAPPED</p>
+            <p className="mt-8 font-display text-7xl font-semibold tracking-tight">
+              147<span className="text-2xl text-ink-soft"> matches</span>
+            </p>
+            <div className="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-6 text-center">
+              {[
+                ["4.1", "avg rating"],
+                ["38", "day streak"],
+                ["9", "grounds"],
+              ].map(([value, label]) => (
+                <div key={label}>
+                  <p className="font-display text-3xl font-semibold">{value}</p>
+                  <p className="mt-1 text-xs font-medium text-ink-soft">{label}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-8 text-sm text-ink-soft">
+              Best match: <span className="font-semibold text-ink">AUS v NZ, SCG</span>{" "}
+              <span className="tracking-[0.2em] text-amber">★★★★★</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="waitlist" className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
+        <div className="mx-auto max-w-xl text-center">
+          <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+            Be there for the first ball.
+          </h2>
+          <p className="mt-6 leading-relaxed text-ink-soft">
+            Early fans get a founding-member badge. We are validating demand honestly —
+            no fake user numbers, ever.
+          </p>
+          <form action={formAction} method="POST" className="mt-10 flex flex-col gap-3 sm:flex-row">
             <input type="hidden" name="_subject" value="Cricket Diary waitlist" />
-            <input required type="email" name="email" placeholder="you@email.com" className="rounded-full px-5 py-3 min-h-12 text-base text-black flex-1 w-full" />
-            <button className="rounded-full bg-[#f2b544] text-[#062e22] font-black px-7 py-3 min-h-12">Join waitlist</button>
+            <label className="sr-only" htmlFor="email">Email</label>
+            <input
+              id="email"
+              required
+              type="email"
+              name="email"
+              placeholder="you@email.com"
+              className="min-h-14 flex-1 rounded-full border border-line bg-white px-6 text-base outline-none focus:border-ink"
+            />
+            <button className="min-h-14 rounded-full bg-ink px-8 font-semibold text-paper transition-opacity hover:opacity-85">
+              Join free
+            </button>
           </form>
-          <p className="mt-3 text-xs text-emerald-100/60">One email at launch. No spam. Unofficial fan project, not affiliated with ICC or any board.</p>
+          <p className="mt-4 text-sm text-ink-soft">One email at launch. No spam.</p>
         </div>
       </section>
-      <footer className="mx-auto max-w-6xl px-5 py-8 text-sm text-neutral-500">© Cricket Diary · Unofficial fan diary · Match facts only, no logos/photos/betting.</footer>
-    <nav aria-label="Mobile" className="fixed bottom-0 inset-x-0 z-50 bg-[#062e22]/95 backdrop-blur text-[#f8f3e7] sm:hidden" style={{paddingBottom:"env(safe-area-inset-bottom)"}}>
-        <div className="grid grid-cols-3 text-center text-sm font-bold">
-          <a href="#" className="py-3 min-h-12">🏠 Home</a>
-          <a href="#waitlist" className="py-3 min-h-12 text-[#f2b544]">⭐ Rate</a>
-          <a href="#waitlist" className="py-3 min-h-12">🎁 Wrapped</a>
+
+      <footer className="border-t border-line">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 text-sm text-ink-soft sm:flex-row sm:justify-between sm:px-8">
+          <p className="font-display font-semibold text-ink">Cricket Diary<span className="text-amber">.</span></p>
+          <p>Unofficial fan diary · Not affiliated with the ICC or any board · Match facts only</p>
         </div>
-      </nav>
-      <div className="h-16 sm:hidden" />
+      </footer>
     </main>
   );
 }
