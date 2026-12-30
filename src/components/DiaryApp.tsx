@@ -17,7 +17,7 @@ export default function DiaryApp({initial}:{initial?:string}){
  const [selected,setSelected]=useState<Match>(matches.find(m=>m.slug===initial)||matches[0]);
  const [stars,setStars]=useState(0);const [player,setPlayer]=useState("");const [playerQuery,setPlayerQuery]=useState("");
  const [how,setHow]=useState("TV");const [review,setReview]=useState("");const [msg,setMsg]=useState("");
- const [filter,setFilter]=useState("All");
+ const [filter,setFilter]=useState("All");const [view,setView]=useState<"today"|"rate"|"share"|"diary">("today");const [showAll,setShowAll]=useState(false);const [showSquad,setShowSquad]=useState(false);
  const [liveMatches,setLiveMatches]=useState<Match[]|null>(null);
  const [liveStatus,setLiveStatus]=useState<"loading"|"live-api"|"not-configured"|"api-error">("loading");
  const [apiSquads,setApiSquads]=useState<{team:string;players:{name:string;role:string;playerImg?:string}[]}[]|null>(null);
@@ -61,8 +61,8 @@ export default function DiaryApp({initial}:{initial?:string}){
   if(supabase&&userEmail){const {data}=await supabase.auth.getUser();
    if(data.user){const {error}=await supabase.from("ratings").upsert({user_id:data.user.id,match_slug:e.slug,stars,player_of_my_match:player||null,watched_how:how,review:e.review||null},{onConflict:"user_id,match_slug"});
     if(error){setSchemaReady(false);setMsg("Saved on this device. Account sync needs the one-time database setup.")}
-    else{setSynced(true);setMsg("Saved to your account diary.");loadCommunity()}return}}
-  setMsg("Saved. Create a free account below so this diary follows you to any device.")};
+    else{setSynced(true);setMsg("Saved to your account diary.");loadCommunity();setView("share")}return}}
+  setMsg("Saved to your diary.");setView("share")};
  const share=async()=>{const rating=stars||5;
   const text=`${matchTitle(selected)} — my rating ${rating}/5${player?`, player of my match: ${player}`:""}. Rate yours: https://cricketdiary.vercel.app/matches/${selected.slug}`;
   const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d")!;
@@ -96,108 +96,93 @@ export default function DiaryApp({initial}:{initial?:string}){
    .then(j=>{if(live&&j.status==="live-api"&&j.squads?.length)setApiSquads(j.squads)}).catch(()=>{});
   return()=>{live=false}},[selected.apiId]);
  const q=playerQuery.trim().toLowerCase();
- return(<div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
-  <div className="flex flex-wrap items-end justify-between gap-4">
-   <div className="min-w-0"><p className="text-xs font-semibold tracking-[0.18em] text-ink-soft">TODAY & NEXT 14 DAYS · LEAGUES + INTERNATIONALS{userEmail?(synced?" · SYNCED":" · SIGNED IN"):""}</p>
-   <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight sm:text-5xl">Rate the match.<br/>Keep the memory.</h1></div>
-   <div className="flex gap-3 text-center">{[[String(entries.length),"logged"],[entries.length?avg.toFixed(1):"—","avg rating"],[taste,"taste"]].map(([v,l])=>
-    <div key={l} className="rounded-2xl border border-line bg-white px-4 py-3"><p className="font-display text-xl font-semibold">{v}</p><p className="text-xs text-ink-soft">{l}</p></div>)}</div>
-  </div>
-  <p className="mt-5 rounded-2xl border border-line bg-white p-4 text-sm" role="status">
-   {liveStatus==="live-api"?"Live fixtures, scores and squads from CricketData (cached hourly to protect the free 100 hits/day). Player photos load from the provider at runtime — we do not store them."
-    :liveStatus==="loading"?"Checking live match feed…"
-    :"Showing curated fixtures (labelled, with sources) — live CricketData feed activates once CRICKETDATA_API_KEY is set in Vercel env. No invented scores."}
-  </p>
-  <div className="mt-5 grid gap-3 sm:grid-cols-4">
-   {[["1","Pick today's match"],["2","Tap stars + your player"],["3","Watch your card build live"],["4","Share it, keep the streak"]].map(([n,t])=>(
-    <div key={n} className="flex items-center gap-3 rounded-2xl border border-line bg-white p-4">
-     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink font-display font-bold text-paper">{n}</span>
-     <p className="text-sm font-semibold leading-snug">{t}</p></div>))}
-  </div>
-  {entries.length>0&&<p className="mt-4 rounded-2xl bg-ink p-4 font-semibold text-paper">
-    {(()=>{const days=new Set(entries.map(e=>e.at.slice(0,10)));let streak=0;const d=new Date();
-     if(!days.has(d.toISOString().slice(0,10)))d.setDate(d.getDate()-1);
-     while(days.has(d.toISOString().slice(0,10))){streak++;d.setDate(d.getDate()-1)}
-     return streak>1?`🔥 ${streak}-day rating streak — rate today's match to keep it alive. Tomorrow's fixtures are already in the list.`
-      :"Your diary has started. Come back tomorrow, rate the next match, and build your streak."})()}
-  </p>}
-  {schemaReady===false&&<p className="mt-5 rounded-2xl border border-amber/60 bg-white p-4 text-sm" role="status">Account database setup is pending one paste in Supabase (schema file in the repo). Ratings save safely on this device and merge into your account after setup. Sign-in links already work.</p>}
-  <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_440px]">
-   <section aria-label="Matches">
-    <div className="flex gap-2 overflow-x-auto pb-2">{["All","Big Bash League","International"].map(f=>
-     <button key={f} onClick={()=>setFilter(f)} className={`min-h-11 shrink-0 rounded-full px-4 text-sm font-semibold ${filter===f?"bg-ink text-paper":"border border-line bg-white"}`}>{f}</button>)}</div>
-    <div className="mt-4 grid gap-3 sm:grid-cols-2">{shown.map(m=>{const e=entries.find(x=>x.slug===m.slug);const active=selected.slug===m.slug;
-     return(<button key={m.slug} onClick={()=>{setSelected(m);applyEntry(m);setMsg("")}}
-      className={`min-h-32 rounded-3xl border p-5 text-left ${active?"border-ink bg-ink text-paper":"border-line bg-white hover:border-ink/40"}`}>
-      <p className={`text-xs font-semibold ${active?"text-paper/70":"text-ink-soft"}`}>{matchState(m)} · {fmtDate(m.startsAt)}</p>
-      <div className="mt-3 flex items-center gap-2"><span className="flex h-12 w-12 items-center justify-center rounded-full bg-amber font-display font-bold text-ink">{m.shortA}</span><span className="text-xs font-bold opacity-60">VS</span><span className="flex h-12 w-12 items-center justify-center rounded-full bg-paper font-display font-bold text-ink ring-1 ring-line">{m.shortB}</span></div><p className="mt-3 font-display text-2xl font-semibold">{matchTitle(m)}</p>
-      <p className={`mt-1 text-sm ${active?"text-paper/75":"text-ink-soft"}`}>{m.teamA} v {m.teamB}<br/>{m.competition} · {m.ground}, {m.city}</p>
-      {m.statusText&&<p className={`mt-2 text-sm font-semibold ${active?"text-paper":"text-ink"}`}>{m.statusText}</p>}
-      {m.scoreLines&&m.scoreLines.length>0&&<p className={`mt-1 text-sm ${active?"text-paper/80":"text-ink-soft"}`}>{m.scoreLines.join(" · ")}</p>}
-      {e&&<p className="mt-2 text-amber">{"★".repeat(Math.floor(e.stars))}{e.stars%1?"½":""} <span className="text-xs">in your diary</span></p>}
-     </button>)})}</div>
-   </section>
-   <aside className="h-fit min-w-0 rounded-[32px] border border-ink/10 bg-white p-6 shadow-[0_24px_48px_-24px_rgba(10,46,35,0.35)] lg:sticky lg:top-24">
-    <p className="text-xs font-semibold tracking-[0.16em] text-ink-soft">{selected.competition.toUpperCase()} · {matchState(selected).toUpperCase()}</p>
-    <h2 className="mt-2 font-display text-4xl font-semibold">{matchTitle(selected)}</h2>
-    <p className="mt-2 text-sm leading-relaxed text-ink-soft">{selected.teamA} v {selected.teamB}<br/>{selected.ground}, {selected.city} · {fmtDate(selected.startsAt)} · <a className="underline" href={selected.source} target="_blank" rel="noreferrer">fixture source</a></p>
-    {selected.statusText&&<p className="mt-4 rounded-2xl bg-paper p-4 font-semibold">{selected.statusText}
-      {selected.scoreLines&&selected.scoreLines.length>0&&<span className="mt-1 block text-sm font-normal text-ink-soft">{selected.scoreLines.join(" · ")}</span>}</p>}
-    <div className="mt-6 flex" role="radiogroup" aria-label="Your rating">{[1,2,3,4,5].map(s=>
-     <button key={s} role="radio" aria-checked={stars===s} aria-label={`${s} stars`} onClick={()=>setStars(stars===s?s-0.5:s)}
-      className={`flex min-h-14 flex-1 items-center justify-center text-5xl ${stars>0&&s<=Math.ceil(stars)?"star-pop text-amber":"text-[#cfc4a8]"}`}>★</button>)}</div>
-    <p className="text-sm text-ink-soft">{stars?`Your rating: ${stars.toFixed(1)} / 5 — tap same star again for a half.`:"Tap stars to rate. Tap again for a half star."}</p>
-    <p className="mt-1 text-sm text-ink-soft">{comm?<>Community {comm.avg.toFixed(1)} from {comm.n} real rating{comm.n===1?"":"s"}{comm.topPlayer?<> · fans&apos; player: <strong>{comm.topPlayer}</strong></>:""}</>
-     :<>No community ratings yet — yours could be the first. Only real fan ratings show here, no demo numbers.</>}</p>
-    <label className="mt-5 block text-sm font-semibold">Player of my match
-     <input value={playerQuery} onChange={e=>{setPlayerQuery(e.target.value);setPlayer("")}} placeholder="Search both squads…" className="mt-2 min-h-12 w-full rounded-2xl border border-line px-4 font-normal"/></label>
-    {player?<p className="mt-2 rounded-full bg-paper px-4 py-2 text-sm font-semibold">★ {player} <button className="ml-2 underline" onClick={()=>{setPlayer("");setPlayerQuery("")}}>change</button></p>
-    :<div className="mt-3 max-h-64 overflow-y-auto rounded-2xl border border-line">
-      {squads.map(s=><div key={s.team}>
-       <p className="sticky top-0 bg-paper px-4 py-2 text-xs font-bold tracking-wide">{s.team.toUpperCase()} SQUAD ({s.players.length})</p>
-       {s.players.filter(pl=>!q||pl.name.toLowerCase().includes(q)||pl.role.toLowerCase().includes(q)).map(pl=>
-        <button key={s.team+pl.name} onClick={()=>{setPlayer(pl.name);setPlayerQuery(pl.name)}}
-         className="flex min-h-12 w-full items-center justify-between gap-3 border-t border-line/60 px-4 text-left hover:bg-paper">
-         <span className="flex min-w-0 items-center gap-3">{(pl as any).playerImg?<img src={(pl as any).playerImg} alt="" loading="lazy" className="h-11 w-11 shrink-0 rounded-full object-cover object-top ring-2 ring-white"/>:<PlayerAvatar name={pl.name} size="sm"/>}<span className="min-w-0 truncate font-medium">{pl.name}{(pl as any).captain?" (c)":""}{(pl as any).keeper?" †":""}</span></span>
-         <span className="shrink-0 text-xs text-ink-soft">{pl.role}</span></button>)}
-       {s.players.length===0&&<p className="px-4 py-3 text-sm text-ink-soft">Squad not published yet — type the name below.</p>}
-      </div>)}
-      {playerQuery.trim()&&<button onClick={()=>setPlayer(playerQuery.trim())} className="min-h-12 w-full border-t border-line px-4 text-left font-semibold">Use typed name: {playerQuery.trim()}</button>}
-     </div>}
-    <p className="mt-2 text-xs text-ink-soft">† wicketkeeper · Squads verified 30 Dec 2026{squadMeta[selected.teamA]?<> · <a className="underline" href={squadMeta[selected.teamA].sources[0]} target="_blank" rel="noreferrer">squad source</a></>:""}. Match-day XI can change.</p>
-    <label className="mt-4 block text-sm font-semibold">Watched how
-     <select value={how} onChange={e=>setHow(e.target.value)} className="mt-2 min-h-12 w-full rounded-2xl border border-line bg-white px-4 font-normal">
-      <option>TV</option><option>At the ground</option><option>Phone</option><option>Highlights</option><option>Radio / followed live</option></select></label>
-    <label className="mt-4 block text-sm font-semibold">One-line review <span className="font-normal text-ink-soft">(optional, on your share card)</span>
-     <input value={review} onChange={e=>setReview(e.target.value.slice(0,90))} placeholder="Day 5 thriller. Nobody blinked." className="mt-2 min-h-12 w-full rounded-2xl border border-line px-4 font-normal"/></label>
-    <div className="mt-6"><RatingCardPreview match={selected} stars={stars} player={player} review={review} how={how} community={comm} playerImageUrl={(squads.flatMap(s=>s.players).find(pl=>pl.name===player) as any)?.playerImg}/></div>
-    <button onClick={rate} className="mt-6 min-h-14 w-full rounded-full bg-amber font-semibold text-ink">Save to my diary</button>
-    <button onClick={share} className="mt-3 min-h-14 w-full rounded-full bg-ink font-semibold text-paper">Share rating card</button>
-    <button onClick={async()=>{const start=new Date(selected.startsAt);
-      const ics=["BEGIN:VCALENDAR","VERSION:2.0","BEGIN:VEVENT",`DTSTART:${start.toISOString().replace(/[-:]/g,"").split(".")[0]}Z`,
-       `SUMMARY:${matchTitle(selected)} — watch, then rate on Cricket Diary`,"DESCRIPTION:After the match, rate it and share your card: https://cricketdiary.vercel.app/app",
-       "BEGIN:VALARM","TRIGGER:-PT30M","ACTION:DISPLAY","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
-      const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
-      a.download="cricket-diary-reminder.ics";a.click();setMsg("Reminder file downloaded — open it to add this match to your calendar with a 30-min alert.")}}
-     className="mt-3 min-h-12 w-full rounded-full border border-line bg-white font-semibold">Remind me before this match</button>
-    {msg&&<p className="mt-4 rounded-2xl bg-paper p-4 text-sm" role="status">{msg}</p>}
-    <div className="mt-6"><AuthPanel compact/></div>
-   </aside>
-  </div>
-  <section className="mt-12"><h2 className="font-display text-3xl font-semibold">Fans are rating</h2>
-   {Object.keys(community).length===0?<p className="mt-3 text-ink-soft">No community ratings yet — be the first voice on today&apos;s match and start the argument.</p>
-   :<div className="mt-4 flex gap-3 overflow-x-auto pb-2">{Object.entries(community).sort((a,b)=>b[1].n-a[1].n).map(([slug,c])=>{const m=allMatches.find(x=>x.slug===slug)||matches.find(x=>x.slug===slug);if(!m)return null;
-     return(<a key={slug} href={`/matches/${slug}`} className="min-w-64 rounded-3xl bg-ink p-5 text-paper"><p className="font-display text-3xl font-semibold">{matchTitle(m)}</p>
-      <p className="mt-2 text-2xl text-amber">★ {c.avg.toFixed(1)} <span className="text-sm text-paper/70">from {c.n} fan{c.n===1?"":"s"}</span></p>
-      {c.topPlayer&&<div className="mt-4 flex items-center gap-3"><PlayerAvatar name={c.topPlayer}/><p className="min-w-0 truncate font-semibold">{c.topPlayer}</p></div>}</a>)})}</div>}
-  </section>
-  <section className="mt-12"><h2 className="font-display text-3xl font-semibold">My diary</h2>
-   {entries.length===0?<p className="mt-4 text-ink-soft">Nothing logged yet. Pick today&apos;s match above, tap stars, choose your player — that is the whole ritual.</p>
-   :<div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{entries.map(e=>{const m=allMatches.find(x=>x.slug===e.slug)||matches.find(x=>x.slug===e.slug);if(!m)return null;
-     return(<article key={e.slug} className="rounded-3xl border border-line bg-white p-5">
-      <div className="flex items-start justify-between gap-3"><p className="font-display text-2xl font-semibold">{matchTitle(m)}</p>{e.player&&<PlayerAvatar name={e.player} size="md"/>}</div>
-      <p className="text-xl text-amber">{"★".repeat(Math.floor(e.stars))}{e.stars%1?"½":""} <span className="text-sm text-ink-soft">{e.stars.toFixed(1)}</span></p>
-      <p className="mt-2 text-sm leading-relaxed text-ink-soft">{e.player?`Player of my match: ${e.player} · `:""}{e.how} · {m.ground}{e.review?<><br/>“{e.review}”</>:""}</p>
-      <a className="mt-3 inline-block text-sm font-semibold underline" href={`/matches/${m.slug}`}>Match page</a></article>)})}</div>}
-  </section>
+ const pick=(m:Match)=>{setSelected(m);applyEntry(m);setMsg("");setShowSquad(false);setView("rate");window.scrollTo({top:0})};
+ const featured=allMatches[0];
+ const navBtn=(v:typeof view,label:string,icon:string)=>(<button key={v} onClick={()=>{setView(v);window.scrollTo({top:0})}} aria-current={view===v?"page":undefined} className={`flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-xs font-semibold ${view===v?"text-ink":"text-ink-soft"}`}><span className={`flex h-7 w-12 items-center justify-center rounded-full text-base ${view===v?"bg-amber":""}`}>{icon}</span>{label}</button>);
+ const matchRow=(m:Match)=>{const e=entries.find(x=>x.slug===m.slug);return(
+  <button key={m.slug} onClick={()=>pick(m)} className="flex w-full items-center gap-3 rounded-3xl border border-line bg-white p-4 text-left active:scale-[0.99]">
+   <span className="flex shrink-0 -space-x-2">{[m.teamAImg,m.teamBImg].map((img,i)=>img?<img key={i} src={img} alt="" loading="lazy" className="h-11 w-11 rounded-full bg-paper object-contain ring-2 ring-white"/>:<span key={i} className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-xs font-bold text-paper ring-2 ring-white">{i?m.shortB:m.shortA}</span>)}</span>
+   <span className="min-w-0 flex-1"><span className="block truncate font-display text-lg font-semibold">{matchTitle(m)}</span>
+   <span className="block truncate text-sm text-ink-soft">{m.statusText||`${m.competition} · ${fmtDate(m.startsAt)}`}</span>
+   {e&&<span className="text-sm text-amber">{"★".repeat(Math.floor(e.stars))}{e.stars%1?"½":""} <span className="text-ink-soft">in your diary</span></span>}</span>
+   <span className="shrink-0 rounded-full bg-paper px-3 py-2 text-sm font-bold">{e?"Edit":"Rate →"}</span></button>)};
+ return(<div className="mx-auto max-w-3xl px-5 pb-28 pt-6 sm:px-8 sm:pt-10">
+  {view==="today"&&<>
+   <p className="text-xs font-bold tracking-[0.18em] text-ink-soft">CRICKET DIARY · {liveStatus==="live-api"?"LIVE DATA":"FIXTURES"}</p>
+   <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight sm:text-5xl">What did you watch today?</h1>
+   <p className="mt-3 max-w-xl text-base leading-relaxed text-ink-soft">Pick a match, rate it in 10 seconds, get your card. That is the whole ritual.</p>
+   {featured&&<section className="mt-6 rounded-[32px] bg-ink p-6 text-paper" aria-label="Featured match">
+    <p className="text-xs font-bold tracking-[0.16em] text-paper/70">{matchState(featured).toUpperCase()} · {featured.competition.toUpperCase()}</p>
+    <h2 className="mt-3 font-display text-4xl font-semibold leading-tight">{featured.teamA}<br/><span className="text-paper/50">v</span> {featured.teamB}</h2>
+    {featured.statusText&&<p className="mt-3 font-semibold">{featured.statusText}</p>}
+    {featured.scoreLines&&featured.scoreLines.length>0&&<p className="mt-1 text-sm text-paper/75">{featured.scoreLines.join(" · ")}</p>}
+    <button onClick={()=>pick(featured)} className="mt-6 min-h-14 w-full rounded-full bg-amber text-base font-bold text-ink">Rate this match →</button>
+    <p className="mt-3 text-center text-sm text-paper/70">10 seconds · no account needed to start</p></section>}
+   <h2 className="mt-8 font-display text-2xl font-semibold">More matches</h2>
+   <div className="mt-3 flex gap-2 overflow-x-auto pb-1">{["All","Big Bash League","International"].map(f=>
+    <button key={f} onClick={()=>setFilter(f)} className={`min-h-11 shrink-0 rounded-full px-4 text-sm font-semibold ${filter===f?"bg-ink text-paper":"border border-line bg-white"}`}>{f}</button>)}</div>
+   <div className="mt-3 grid gap-3">{shown.slice(1,showAll?undefined:7).map(matchRow)}</div>
+   {!showAll&&shown.length>7&&<button onClick={()=>setShowAll(true)} className="mt-4 min-h-12 w-full rounded-full border border-line bg-white font-semibold">Show all {shown.length} matches</button>}
+   {shown.length===0&&<p className="mt-4 rounded-3xl border border-line bg-white p-5 text-ink-soft">No matches in this filter right now. Try All.</p>}
+  </>}
+  {view==="rate"&&<>
+   <button onClick={()=>setView("today")} className="min-h-11 rounded-full border border-line bg-white px-4 font-semibold">← All matches</button>
+   <p className="mt-5 text-xs font-bold tracking-[0.16em] text-ink-soft">STEP 1 OF 2 · RATE IN 10 SECONDS</p>
+   <h1 className="mt-2 font-display text-4xl font-semibold leading-tight">{selected.teamA} v {selected.teamB}</h1>
+   <p className="mt-2 text-sm text-ink-soft">{selected.competition} · {selected.ground}, {selected.city}</p>
+   {selected.statusText&&<p className="mt-4 rounded-2xl bg-white border border-line p-4 font-semibold">{selected.statusText}{selected.scoreLines&&selected.scoreLines.length>0&&<span className="mt-1 block text-sm font-normal text-ink-soft">{selected.scoreLines.join(" · ")}</span>}</p>}
+   <h2 className="mt-7 text-base font-bold">How good was it?</h2>
+   <div className="mt-1 flex" role="radiogroup" aria-label="Your rating">{[1,2,3,4,5].map(s=>
+    <button key={s} role="radio" aria-checked={stars===s} aria-label={`${s} stars`} onClick={()=>setStars(stars===s?s-0.5:s)}
+     className={`flex min-h-16 flex-1 items-center justify-center text-6xl ${stars>0&&s<=Math.ceil(stars)?"star-pop text-amber":"text-[#cfc4a8]"}`}>★</button>)}</div>
+   <p className="text-sm text-ink-soft">{stars?`${stars.toFixed(1)} / 5 · tap same star for a half`:"Tap a star. That is the main thing."}</p>
+   <h2 className="mt-7 text-base font-bold">Your player of the match <span className="font-normal text-ink-soft">(optional)</span></h2>
+   {player?<p className="mt-3 flex items-center gap-3 rounded-full bg-white border border-line py-2 pl-2 pr-4 font-semibold"><PlayerAvatar name={player} size="sm"/>★ {player}<button className="ml-auto underline" onClick={()=>{setPlayer("");setPlayerQuery("");setShowSquad(true)}}>change</button></p>
+   :<><input value={playerQuery} onChange={e=>{setPlayerQuery(e.target.value);setShowSquad(true)}} onFocus={()=>setShowSquad(true)} placeholder="Search both squads…" aria-label="Search player" className="mt-3 min-h-12 w-full rounded-2xl border border-line bg-white px-4"/>
+   {showSquad&&<div className="mt-3 max-h-72 overflow-y-auto rounded-2xl border border-line bg-white">
+    {squads.map(s=><div key={s.team}><p className="sticky top-0 bg-paper px-4 py-2 text-xs font-bold">{s.team.toUpperCase()} ({s.players.length})</p>
+     {s.players.filter(pl=>!q||pl.name.toLowerCase().includes(q)).map(pl=>
+      <button key={s.team+pl.name} onClick={()=>{setPlayer(pl.name);setPlayerQuery(pl.name);setShowSquad(false)}} className="flex min-h-12 w-full items-center gap-3 border-t border-line/60 px-4 text-left">
+       {(pl as any).playerImg?<img src={(pl as any).playerImg} alt="" loading="lazy" className="h-11 w-11 rounded-full object-cover object-top"/>:<PlayerAvatar name={pl.name} size="sm"/>}
+       <span className="min-w-0 flex-1 truncate font-medium">{pl.name}</span><span className="text-xs text-ink-soft">{pl.role}</span></button>)}
+     {s.players.length===0&&<p className="px-4 py-3 text-sm text-ink-soft">Squad not published yet — type a name.</p>}</div>)}
+    {playerQuery.trim()&&<button onClick={()=>{setPlayer(playerQuery.trim());setShowSquad(false)}} className="min-h-12 w-full border-t border-line px-4 text-left font-semibold">Use typed name: {playerQuery.trim()}</button>}
+   </div>}</>}
+   <details className="mt-6 rounded-2xl border border-line bg-white p-4"><summary className="min-h-11 cursor-pointer font-semibold">Add details (optional)</summary>
+    <label className="mt-3 block text-sm font-semibold">Watched how<select value={how} onChange={e=>setHow(e.target.value)} className="mt-2 min-h-12 w-full rounded-2xl border border-line bg-white px-4 font-normal"><option>TV</option><option>At the ground</option><option>Phone</option><option>Highlights</option><option>Radio / followed live</option></select></label>
+    <label className="mt-4 block text-sm font-semibold">One-line review<input value={review} onChange={e=>setReview(e.target.value.slice(0,90))} placeholder="Day 5 thriller. Nobody blinked." className="mt-2 min-h-12 w-full rounded-2xl border border-line px-4 font-normal"/></label>
+   </details>
+   <h2 className="mt-8 text-base font-bold">Your card, live</h2>
+   <div className="mt-3"><RatingCardPreview match={selected} stars={stars} player={player} review={review} how={how} community={comm} playerImageUrl={(squads.flatMap(s=>s.players).find(pl=>pl.name===player) as any)?.playerImg}/></div>
+   {msg&&<p className="mt-4 rounded-2xl bg-white border border-line p-4 text-sm" role="status">{msg}</p>}
+   <button onClick={rate} disabled={!stars} className="mt-6 min-h-14 w-full rounded-full bg-amber text-base font-bold text-ink disabled:opacity-40">{stars?"Save & get my card →":"Tap stars first"}</button>
+  </>}
+  {view==="share"&&<>
+   <p className="text-xs font-bold tracking-[0.16em] text-ink-soft">STEP 2 OF 2 · DONE</p>
+   <h1 className="mt-2 font-display text-4xl font-semibold">Saved. Now show it.</h1>
+   <p className="mt-3 text-ink-soft">Your card is ready. Share it, then your diary keeps the memory.</p>
+   <div className="mt-6"><RatingCardPreview match={selected} stars={stars} player={player} review={review} how={how} community={comm} playerImageUrl={(squads.flatMap(s=>s.players).find(pl=>pl.name===player) as any)?.playerImg}/></div>
+   <button onClick={share} className="mt-6 min-h-14 w-full rounded-full bg-ink text-base font-bold text-paper">Share my card</button>
+   <button onClick={()=>setView("diary")} className="mt-3 min-h-14 w-full rounded-full bg-amber font-bold text-ink">See my diary</button>
+   <button onClick={()=>setView("today")} className="mt-3 min-h-12 w-full rounded-full border border-line bg-white font-semibold">Rate another match</button>
+   {msg&&<p className="mt-4 rounded-2xl bg-white border border-line p-4 text-sm" role="status">{msg}</p>}
+   {!userEmail&&<div className="mt-8"><h2 className="font-display text-2xl font-semibold">Keep this diary on every device</h2><p className="mt-2 text-sm text-ink-soft">Free account, magic link, no password to remember.</p><div className="mt-4"><AuthPanel compact/></div></div>}
+  </>}
+  {view==="diary"&&<>
+   <p className="text-xs font-bold tracking-[0.16em] text-ink-soft">MY DIARY{userEmail?(synced?" · SYNCED":" · SIGNED IN"):""}</p>
+   <h1 className="mt-2 font-display text-4xl font-semibold">{entries.length?`${entries.length} match${entries.length===1?"":"es"} remembered.`:"Your diary is empty."}</h1>
+   {entries.length>0&&<p className="mt-3 text-ink-soft">Average {avg.toFixed(1)} ★ · {taste}</p>}
+   {entries.length===0?<div className="mt-6 rounded-[32px] border border-line bg-white p-6"><p className="text-ink-soft">Rate today&apos;s match and it will live here — stars, your player, your card.</p>
+    <button onClick={()=>setView("today")} className="mt-5 min-h-14 w-full rounded-full bg-amber font-bold text-ink">Rate today&apos;s match →</button></div>
+   :<div className="mt-6 grid gap-3">{entries.map(e=>{const m=allMatches.find(x=>x.slug===e.slug)||matches.find(x=>x.slug===e.slug);if(!m)return null;
+     return(<button key={e.slug} onClick={()=>pick(m)} className="rounded-3xl border border-line bg-white p-5 text-left">
+      <span className="flex items-start justify-between gap-3"><span className="font-display text-2xl font-semibold">{matchTitle(m)}</span>{e.player&&<PlayerAvatar name={e.player} size="md"/>}</span>
+      <span className="mt-1 block text-xl text-amber">{"★".repeat(Math.floor(e.stars))}{e.stars%1?"½":""} <span className="text-sm text-ink-soft">{e.stars.toFixed(1)}</span></span>
+      <span className="mt-2 block text-sm text-ink-soft">{e.player?`★ ${e.player} · `:""}{e.how} · {m.ground}{e.review?` · “${e.review}”`:""}</span>
+      <span className="mt-3 block text-sm font-bold underline">Edit / share card</span></button>)})}</div>}
+   <a href="/profile" className="mt-6 flex min-h-14 items-center justify-center rounded-full border border-line bg-white font-semibold">Profile, badges & Wrapped →</a>
+  </>}
+  <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+   <div className="mx-auto flex max-w-3xl px-2">{navBtn("today","Today","◎")}{navBtn("rate","Rate","★")}{navBtn("diary","Diary","▦")}<a href="/profile" className="flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-xs font-semibold text-ink-soft"><span className="flex h-7 w-12 items-center justify-center rounded-full text-base">◉</span>Profile</a></div>
+  </nav>
  </div>)}

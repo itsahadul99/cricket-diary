@@ -1,7 +1,6 @@
 import RatingDemo from "@/components/RatingDemo";
 import Header from "@/components/Header";
 import ShareCardDemo from "@/components/ShareCardDemo";
-import { Passport, PosterStrip, WhyRate } from "@/components/VisualSections";
 
 export default function Home() {
   const formAction = process.env.NEXT_PUBLIC_WAITLIST_FORM_ACTION || "https://formsubmit.co/itisahadul@gmail.com";
@@ -32,77 +31,15 @@ export default function Home() {
         </div>
       </section>
 
-      <PosterStrip />
-      <WhyRate />
+      <section className="border-t border-line"><div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
+        <h2 className="font-display text-3xl font-semibold">One match. Ten seconds. One card.</h2>
+        <ol className="mt-8 grid gap-4 sm:grid-cols-3">{[["1","Pick today's match","Live leagues and internationals, real scores."],["2","Rate it, pick your player","Stars, squad photo, one line if you want."],["3","Share your card","Your diary remembers. Your friends argue."]].map(([n,t,d])=>(
+        <li key={n} className="rounded-3xl border border-line bg-white p-6"><span className="flex h-11 w-11 items-center justify-center rounded-full bg-amber font-display text-lg font-bold">{n}</span><p className="mt-4 font-display text-2xl font-semibold">{t}</p><p className="mt-2 text-ink-soft">{d}</p></li>))}</ol>
+        <a href="/app" className="mt-8 inline-flex min-h-14 items-center rounded-full bg-ink px-8 font-semibold text-paper">Start with today&apos;s match →</a>
+      </div></section>
       <section id="share" className="scroll-mt-20 border-t border-line">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
           <ShareCardDemo />
-        </div>
-      </section>
-      <Passport />
-      <section className="bg-ink text-paper">
-        <div className="mx-auto grid max-w-6xl items-center gap-16 px-5 py-16 sm:px-8 sm:py-24 md:grid-cols-2">
-          <div>
-            <p className="text-xs font-semibold tracking-[0.18em] text-paper/60">SEASON WRAPPED</p>
-            <h2 className="mt-6 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-              Your year in cricket, on one card.
-            </h2>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-paper/70">
-              Best match. Harshest rating. Longest streak. The ground you still have not
-              collected. A card worth sharing — and worth arguing about.
-            </p>
-          </div>
-          <div className="min-w-0 rounded-[32px] bg-paper p-6 text-ink sm:p-8">
-            <p className="text-xs font-semibold tracking-[0.18em] text-ink-soft">2026 WRAPPED</p>
-            <p className="mt-8 flex flex-wrap items-baseline gap-x-3 font-display font-semibold tracking-tight">
-              <span className="text-6xl sm:text-7xl">147</span>
-              <span className="text-xl text-ink-soft">matches</span>
-            </p>
-            <div className="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-6 text-center">
-              {[
-                ["4.1", "avg rating"],
-                ["38", "day streak"],
-                ["9", "grounds"],
-              ].map(([value, label]) => (
-                <div key={label}>
-                  <p className="font-display text-3xl font-semibold">{value}</p>
-                  <p className="mt-1 text-xs font-medium text-ink-soft">{label}</p>
-                </div>
-              ))}
-            </div>
-            <p className="mt-8 text-sm text-ink-soft">
-              Best match: <span className="font-semibold text-ink">AUS v NZ, SCG</span>{" "}
-              <span className="tracking-[0.2em] text-amber">★★★★★</span>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="waitlist" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16 sm:px-8 sm:py-24">
-        <div className="mx-auto max-w-xl text-center">
-          <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-            Be there for the first ball.
-          </h2>
-          <p className="mt-6 leading-relaxed text-ink-soft">
-            Early fans get a founding-member badge. We are validating demand honestly —
-            no fake user numbers, ever.
-          </p>
-          <form action={formAction} method="POST" className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <input type="hidden" name="_subject" value="Cricket Diary waitlist" />
-            <label className="sr-only" htmlFor="email">Email</label>
-            <input
-              id="email"
-              required
-              type="email"
-              name="email"
-              placeholder="you@email.com"
-              className="min-h-14 flex-1 rounded-full border border-line bg-white px-6 text-base outline-none focus:border-ink"
-            />
-            <button className="min-h-14 rounded-full bg-ink px-8 font-semibold text-paper transition-opacity hover:opacity-85">
-              Join free
-            </button>
-          </form>
-          <p className="mt-4 text-sm text-ink-soft">One email at launch. No spam.</p>
         </div>
       </section>
 
