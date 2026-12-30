@@ -19,7 +19,7 @@ export default function Home() {
       </header>
 
       <section className="mx-auto grid max-w-6xl items-center gap-16 px-5 pb-16 pt-10 sm:px-8 md:grid-cols-2 md:pt-16">
-        <div className="rise">
+        <div className="">
           <p className="text-xs font-semibold tracking-[0.18em] text-ink-soft">A DIARY FOR CRICKET FANS</p>
           <h1 className="mt-6 font-display text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
             Every match you watch. Rated. Remembered.
@@ -36,7 +36,7 @@ export default function Home() {
           </a>
           <p className="mt-4 text-sm text-ink-soft">Free · Global · No betting, no logos — just fans</p>
         </div>
-        <div className="rise-2">
+        <div className="">
           <RatingDemo />
         </div>
       </section>
